@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Dono - Pizzaria do Leandro</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#050505;color:#fff;min-height:100vh}body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 70% 10%,rgba(214,173,85,.15),transparent 35%),linear-gradient(180deg,#050505,#0e0b05,#050505);z-index:-1}.container{width:min(1200px,94%);margin:auto}.gold{color:#d6ad55}.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(214,173,85,.2)}.topbar .container{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;flex-direction:column;text-transform:uppercase;letter-spacing:2px}.brand strong{font-family:Georgia,'Times New Roman',serif;font-size:23px;color:#d6ad55}.brand small{font-size:11px;color:#ccc}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid rgba(214,173,85,.7);color:#fff;background:transparent;padding:11px 15px;border-radius:12px;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover,.btn.gold{background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808}.btn.danger{border-color:rgba(255,90,90,.6);color:#ffb5b5}.btn.green{border-color:rgba(0,220,140,.55);color:#b7ffe1}.login-wrap{width:min(480px,92%);margin:80px auto;background:rgba(255,255,255,.04);border:1px solid rgba(214,173,85,.24);border-radius:22px;padding:26px;box-shadow:0 25px 70px rgba(0,0,0,.35)}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;text-transform:uppercase}.login-wrap h1{font-size:32px;color:#d6ad55;margin-bottom:18px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{color:#d6ad55;text-transform:uppercase;letter-spacing:.7px;font-size:12px}.field input,.field textarea,.field select{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#111;color:#fff;padding:12px;outline:none}.field textarea{min-height:70px;resize:vertical}.muted{color:#cfcfcf;line-height:1.6;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:rgba(255,255,255,.04);border:1px solid rgba(214,173,85,.2);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.22);margin:18px 0}.panel h2{font-size:27px;color:#d6ad55;margin-bottom:14px}.status-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);margin-bottom:14px}.status-pill{border-radius:999px;padding:10px 14px;font-weight:900}.open{background:rgba(0,220,140,.12);color:#aaffdd;border:1px solid rgba(0,220,140,.35)}.closed{background:rgba(255,60,60,.12);color:#ffb6b6;border:1px solid rgba(255,60,60,.35)}.product,.order{display:grid;grid-template-columns:90px 1fr auto;gap:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;margin-bottom:12px}.product img{width:90px;height:90px;object-fit:cover;border-radius:12px;background:#111}.product h3,.order h3{color:#d6ad55;font-size:18px;margin-bottom:6px}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.product-actions,.order-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#eee;border-radius:999px;padding:11px 15px;cursor:pointer}.tab.active{background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808}.notice{background:rgba(214,173,85,.1);border:1px solid rgba(214,173,85,.22);border-radius:16px;padding:14px;margin:14px 0;color:#eee}.table{display:grid;gap:12px}.order-items{color:#ccc;line-height:1.5;font-size:14px;margin-top:8px}@media(max-width:850px){.grid,.row{grid-template-columns:1fr}.product,.order{grid-template-columns:1fr}.product img{width:100%;height:170px}.topbar .container{flex-direction:column;align-items:flex-start;padding:12px 0}.product-actions,.order-actions{flex-direction:row;flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container"><div class="brand"><strong>Painel do Dono</strong><small>Pizzaria do Leandro</small></div><div class="actions"><a class="btn" href="./index.html" target="_blank">Ver site da loja</a><button class="btn danger hidden" id="logoutBtn">Sair</button></div></div>
+  </div>
+
+  <section class="login-wrap" id="loginBox">
+    <h1>Entrar</h1>
+    <p class="muted" style="margin-bottom:15px">Use o email e senha criados no Firebase Authentication.</p>
+    <div class="field"><label>Email</label><input id="email" value="doleandropizzaria@gmail.com"></div>
+    <div class="field"><label>Senha</label><input id="password" type="password" placeholder="Senha do dono"></div>
+    <button class="btn gold" id="loginBtn" style="width:100%">Entrar no painel</button>
+    <p class="muted" id="loginMsg" style="margin-top:12px"></p>
+  </section>
+
+  <main class="container hidden" id="adminApp">
+    <div class="notice"><strong>Importante:</strong> tudo que você mudar aqui fica salvo no Firebase e aparece no site da loja.</div>
+    <div class="tabs"><button class="tab active" data-tab="settings">Loja</button><button class="tab" data-tab="products">Produtos</button><button class="tab" data-tab="orders">Pedidos</button></div>
+
+    <section id="tab-settings" class="tab-page">
+      <div class="grid">
+        <div class="panel"><h2>Status da loja</h2><div class="status-card"><div><strong id="storeNameView">Pizzaria do Leandro</strong><p class="muted" id="hoursView">00:00 às 23:59</p></div><span id="openStatus" class="status-pill open">Aberta</span></div><div class="actions"><button class="btn green" id="openStore">Abrir loja</button><button class="btn danger" id="closeStore">Fechar loja</button></div></div>
+        <div class="panel"><h2>Instalação rápida</h2><p class="muted">Use este botão na primeira vez para criar configurações e cardápio no banco.</p><br><button class="btn gold" id="seedBtn">Criar cardápio padrão</button></div>
+      </div>
+      <div class="panel"><h2>Configurações da loja</h2><div class="row"><div class="field"><label>Nome da loja</label><input id="storeName"></div><div class="field"><label>Abre</label><input id="openHour" type="time"></div><div class="field"><label>Fecha</label><input id="closeHour" type="time"></div></div><div class="row"><div class="field"><label>WhatsApp com DDI/DDD</label><input id="whatsappNumber" placeholder="5537999999999"></div><div class="field"><label>Instagram</label><input id="instagramUrl"></div><div class="field"><label>Google Maps</label><input id="mapsUrl"></div></div><div class="field"><label>Endereço</label><input id="address"></div><div class="field"><label>Mensagem quando fechada</label><textarea id="forceClosedMessage"></textarea></div><button class="btn gold" id="saveStore">Salvar configurações</button></div>
+    </section>
+
+    <section id="tab-products" class="tab-page hidden">
+      <div class="panel"><h2>Adicionar produto</h2><div class="row"><div class="field"><label>Nome</label><input id="newName" placeholder="Ex: Portuguesa"></div><div class="field"><label>Preço base</label><input id="newPrice" type="number" step="0.01" placeholder="59.90"></div><div class="field"><label>Categoria</label><select id="newCategory"><option>Pizzas</option><option>Bebidas</option><option>Combos</option><option>Doces</option><option>Promoções</option></select></div></div><div class="row"><div class="field"><label>Tipo</label><select id="newType"><option value="pizza">Pizza</option><option value="bebida">Bebida</option><option value="combo">Combo</option><option value="outro">Outro</option></select></div><div class="field"><label>Selo</label><input id="newBadge" placeholder="Mais vendido"></div><div class="field"><label>Imagem URL</label><input id="newImage" placeholder="https://..."></div></div><div class="field"><label>Descrição</label><textarea id="newDescription"></textarea></div><button class="btn gold" id="addProductBtn">Adicionar produto</button></div>
+      <div class="panel"><h2>Cardápio</h2><div id="productsList" class="table"><p class="muted">Carregando produtos...</p></div></div>
+    </section>
+
+    <section id="tab-orders" class="tab-page hidden">
+      <div class="panel"><h2>Pedidos recebidos</h2><div id="ordersList"><p class="muted">Carregando pedidos...</p></div></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, collection, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig, OWNER_EMAIL, DEFAULT_STORE } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let store = {...DEFAULT_STORE};
+    let products = [];
+    let orders = [];
+    const $ = (id)=>document.getElementById(id);
+    const money = (v)=>Number(v||0).toFixed(2).replace('.', ',');
+
+    $('loginBtn').onclick = async () => {
+      $('loginMsg').textContent = 'Entrando...';
+      try { await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value); }
+      catch(e){ console.error(e); $('loginMsg').textContent = traduzErro(e.code); }
+    };
+    $('logoutBtn').onclick = () => signOut(auth);
+    function traduzErro(code){
+      const m = { 'auth/invalid-credential':'Email ou senha incorretos.', 'auth/user-not-found':'Usuário não encontrado.', 'auth/wrong-password':'Senha incorreta.', 'auth/api-key-not-valid':'API key do Firebase inválida no firebase-config.js.', 'auth/unauthorized-domain':'Domínio não autorizado no Firebase.' };
+      return m[code] || `Erro: ${code}`;
+    }
+
+    onAuthStateChanged(auth, user => {
+      if(user && user.email === OWNER_EMAIL){ $('loginBox').classList.add('hidden'); $('adminApp').classList.remove('hidden'); $('logoutBtn').classList.remove('hidden'); startAdmin(); }
+      else { if(user) signOut(auth); $('loginBox').classList.remove('hidden'); $('adminApp').classList.add('hidden'); $('logoutBtn').classList.add('hidden'); }
+    });
+
+    let started = false;
+    function startAdmin(){ if(started) return; started = true;
+      onSnapshot(doc(db,'store','config'), snap => { store={...DEFAULT_STORE, ...(snap.data()||{})}; renderStore(); }, err => console.error(err));
+      onSnapshot(collection(db,'products'), snap => { products=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0)); renderProducts(); }, err => console.error(err));
+      onSnapshot(collection(db,'orders'), snap => { orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); renderOrders(); }, err => console.error(err));
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tab-page').forEach(p=>p.classList.add('hidden'));$('tab-'+btn.dataset.tab).classList.remove('hidden');});
+
+    function renderStore(){
+      $('storeNameView').textContent = store.name || 'Pizzaria do Leandro'; $('hoursView').textContent = `${store.openHour || '00:00'} às ${store.closeHour || '23:59'}`;
+      $('openStatus').textContent = store.open ? 'Aberta' : 'Fechada'; $('openStatus').className = 'status-pill ' + (store.open?'open':'closed');
+      $('storeName').value = store.name || ''; $('openHour').value = store.openHour || '00:00'; $('closeHour').value = store.closeHour || '23:59'; $('whatsappNumber').value = store.whatsappNumber || ''; $('instagramUrl').value = store.instagramUrl || ''; $('mapsUrl').value = store.mapsUrl || ''; $('address').value = store.address || ''; $('forceClosedMessage').value = store.forceClosedMessage || '';
+    }
+    $('openStore').onclick = () => setDoc(doc(db,'store','config'), {open:true}, {merge:true});
+    $('closeStore').onclick = () => setDoc(doc(db,'store','config'), {open:false}, {merge:true});
+    $('saveStore').onclick = async () => { await setDoc(doc(db,'store','config'), { name:$('storeName').value.trim(), openHour:$('openHour').value, closeHour:$('closeHour').value, whatsappNumber:$('whatsappNumber').value.trim(), instagramUrl:$('instagramUrl').value.trim(), mapsUrl:$('mapsUrl').value.trim(), address:$('address').value.trim(), forceClosedMessage:$('forceClosedMessage').value.trim(), deliveryText:'Entrega grátis' }, {merge:true}); alert('Configurações salvas!'); };
+
+    $('seedBtn').onclick = async () => {
+      if(!confirm('Criar/atualizar cardápio padrão?')) return;
+      const batch = writeBatch(db); batch.set(doc(db,'store','config'), DEFAULT_STORE, {merge:true});
+      defaultProducts().forEach((p, idx)=>batch.set(doc(db,'products', p.slug), {...p, order:idx+1, available:true, createdAt:serverTimestamp()}));
+      await batch.commit(); alert('Cardápio padrão criado! Abra o site da loja para testar.');
+    };
+
+    function defaultProducts(){ return [
+      {slug:'calabresa-especial', name:'Calabresa Especial', price:39.90, category:'Pizzas', type:'pizza', badge:'Mais vendida', description:'Calabresa fatiada, cebola roxa, mussarela cremosa, orégano e molho da casa.', image:'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=90'},
+      {slug:'margherita-premium', name:'Margherita Premium', price:44.90, category:'Pizzas', type:'pizza', badge:'Premium', description:'Molho de tomate italiano, mussarela, manjericão fresco e azeite especial.', image:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=90'},
+      {slug:'quatro-queijos', name:'Quatro Queijos', price:42.90, category:'Pizzas', type:'pizza', badge:'Favorita', description:'Mussarela, gorgonzola, parmesão, provolone e finalização gratinada.', image:'https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=900&q=90'},
+      {slug:'combo-leandro', name:'Combo Leandro', price:89.90, category:'Combos', type:'combo', badge:'Promoção', description:'1 pizza grande + 2 bebidas geladas. Perfeito para dividir.', image:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=90'},
+      {slug:'refrigerante-2l', name:'Refrigerante 2L', price:14.90, category:'Bebidas', type:'bebida', badge:'Gelado', description:'Coca-Cola, Guaraná, Fanta ou Sprite bem gelado.', image:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=90'},
+      {slug:'suco-natural', name:'Suco Natural', price:9.90, category:'Bebidas', type:'bebida', badge:'Natural', description:'Laranja, manga, maracujá ou limão. Fresco e gelado.', image:'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=900&q=90'}
+    ];}
+
+    $('addProductBtn').onclick = async () => {
+      const name=$('newName').value.trim(); const price=Number($('newPrice').value); if(!name || !price){alert('Preencha nome e preço.'); return;}
+      await addDoc(collection(db,'products'), {name, price, category:$('newCategory').value, type:$('newType').value, badge:$('newBadge').value.trim(), image:$('newImage').value.trim(), description:$('newDescription').value.trim(), available:true, order:Date.now(), createdAt:serverTimestamp()});
+      ['newName','newPrice','newBadge','newImage','newDescription'].forEach(id=>$(id).value=''); alert('Produto adicionado!');
+    };
+
+    function renderProducts(){ if(products.length===0){$('productsList').innerHTML='<p class="muted">Nenhum produto ainda. Clique em Criar cardápio padrão.</p>'; return;}
+      $('productsList').innerHTML = products.map(p=>`<div class="product"><img src="${p.image||''}" alt=""><div><h3>${p.name||''}</h3><p class="muted">${p.category||''} • ${p.type||''} • R$ ${money(p.price)} • ${p.available===false?'Esgotado':'Disponível'}</p><div class="row"><input data-field="name" data-id="${p.id}" value="${escapeAttr(p.name)}"><input data-field="price" data-id="${p.id}" type="number" step="0.01" value="${p.price||0}"><input data-field="badge" data-id="${p.id}" value="${escapeAttr(p.badge)}" placeholder="Selo"></div><div class="row" style="margin-top:10px"><input data-field="category" data-id="${p.id}" value="${escapeAttr(p.category)}"><input data-field="type" data-id="${p.id}" value="${escapeAttr(p.type)}"><input data-field="image" data-id="${p.id}" value="${escapeAttr(p.image)}" placeholder="Imagem URL"></div><textarea style="margin-top:10px;width:100%" data-field="description" data-id="${p.id}">${escapeText(p.description)}</textarea></div><div class="product-actions"><button class="btn gold" data-save="${p.id}">Salvar</button><button class="btn ${p.available===false?'green':'danger'}" data-toggle="${p.id}">${p.available===false?'Disponibilizar':'Esgotar'}</button><button class="btn danger" data-delete="${p.id}">Excluir</button></div></div>`).join('');
+      document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>saveProduct(b.dataset.save)); document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>toggleProduct(b.dataset.toggle)); document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete)); }
+    function escapeAttr(s){return String(s||'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')} function escapeText(s){return String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+    async function saveProduct(id){ const fields=document.querySelectorAll(`[data-id="${id}"]`); const data={}; fields.forEach(f=>data[f.dataset.field]= f.dataset.field==='price' ? Number(f.value) : f.value.trim()); await updateDoc(doc(db,'products',id), data); alert('Produto salvo!'); }
+    async function toggleProduct(id){ const p=products.find(x=>x.id===id); await updateDoc(doc(db,'products',id), {available: !(p.available!==false)}); }
+    async function deleteProduct(id){ if(confirm('Excluir produto?')) await deleteDoc(doc(db,'products',id)); }
+
+    function renderOrders(){ if(orders.length===0){$('ordersList').innerHTML='<p class="muted">Nenhum pedido recebido ainda.</p>'; return;} $('ordersList').innerHTML=orders.map(o=>`<div class="order"><div><h3>#${o.orderNumber||o.id.slice(0,6)}</h3><p class="muted">${o.customer?.name||''}<br>${o.customer?.phone||''}<br>${o.customer?.address||''}</p><div class="order-items">${(o.items||[]).map(i=>`${i.qty}x ${i.name} — R$ ${money(i.price*i.qty)}`).join('<br>')}</div><p class="muted" style="margin-top:8px">Total: R$ ${money(o.total)} • Pagamento: ${o.paymentMethod||''} • Status: ${o.status||'novo'}</p></div><div></div><div class="order-actions"><select data-status="${o.id}"><option value="novo">Novo</option><option value="confirmado">Confirmado</option><option value="preparando">Preparando</option><option value="saiu">Saiu para entrega</option><option value="entregue">Entregue</option><option value="cancelado">Cancelado</option></select><button class="btn gold" data-order-save="${o.id}">Atualizar status</button></div></div>`).join(''); document.querySelectorAll('[data-status]').forEach(s=>s.value=orders.find(o=>o.id===s.dataset.status)?.status||'novo'); document.querySelectorAll('[data-order-save]').forEach(b=>b.onclick=()=>updateDoc(doc(db,'orders',b.dataset.orderSave), {status:document.querySelector(`[data-status="${b.dataset.orderSave}"]`).value})); }
+  </script>
+</body>
+</html>

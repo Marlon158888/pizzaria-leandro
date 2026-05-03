@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzaria do Leandro</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:#050505;color:#fff;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 70% 15%,rgba(214,173,85,.16),transparent 35%),radial-gradient(circle at 20% 70%,rgba(255,255,255,.045),transparent 30%),linear-gradient(180deg,#050505 0%,#0c0a06 45%,#030303 100%);z-index:-2}body::after{content:"";position:fixed;inset:0;background-image:url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=90");background-size:cover;background-position:center top;opacity:.12;filter:blur(1px);z-index:-3}.container{width:min(1180px,92%);margin:auto}.gold{color:#d6ad55}header{position:sticky;top:0;z-index:30;background:rgba(5,5,5,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(214,173,85,.18)}.navbar{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{display:flex;flex-direction:column;gap:2px;line-height:1;text-transform:uppercase;letter-spacing:2px}.logo span:first-child{color:#d6ad55;font-size:25px}.logo strong{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:500}.logo small{color:#d6ad55;font-size:10px;letter-spacing:5px;text-align:center}nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav a,.pill{color:#eee;text-decoration:none;font-size:12px;text-transform:uppercase;letter-spacing:1px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);transition:.25s}nav a:hover,.pill.open{color:#0b0b0b;background:linear-gradient(135deg,#d9b766,#9e7625);border-color:rgba(214,173,85,.6);box-shadow:0 8px 20px rgba(214,173,85,.22)}.pill.closed{background:rgba(255,40,40,.12);border-color:rgba(255,80,80,.28);color:#ffb5b5}.btn{border:1px solid rgba(214,173,85,.7);color:#fff;background:transparent;padding:12px 18px;border-radius:12px;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.7px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover,.btn.gold-btn{background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808;box-shadow:0 12px 30px rgba(214,173,85,.2)}.btn:disabled{opacity:.55;cursor:not-allowed}.hero{min-height:680px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:30px;padding:65px 0 40px}.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,6vw,82px);line-height:.95;text-transform:uppercase;margin-bottom:24px}.hero p{color:#d8d8d8;max-width:540px;font-size:18px;line-height:1.7;margin-bottom:26px}.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}.hero-image{position:relative;min-height:500px;border-radius:32px;overflow:hidden;background:linear-gradient(90deg,rgba(0,0,0,.9),transparent),url("https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=1200&q=90");background-size:cover;background-position:center;box-shadow:inset 0 0 90px rgba(0,0,0,.78),0 30px 80px rgba(0,0,0,.55)}.signature{position:absolute;top:65px;left:55px;font-family:'Brush Script MT',cursive;color:rgba(214,173,85,.72);font-size:64px;transform:rotate(-7deg)}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:rgba(255,255,255,.035);border:1px solid rgba(214,173,85,.17);border-radius:20px;margin-top:-30px;overflow:hidden;backdrop-filter:blur(18px)}.feature{padding:30px 22px;text-align:center;border-right:1px solid rgba(214,173,85,.18)}.feature:last-child{border-right:0}.feature .icon{font-size:34px;margin-bottom:10px}.feature h3{color:#d6ad55;font-size:14px;text-transform:uppercase;margin-bottom:8px}.feature p{color:#cfcfcf;line-height:1.5;font-size:14px}section{padding:70px 0}.section-title{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:28px}.section-title small{color:#d6ad55;text-transform:uppercase;letter-spacing:2px}.section-title h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5vw,58px);text-transform:uppercase;line-height:1;margin-top:10px}.section-title p{color:#cfcfcf;max-width:430px;line-height:1.6}.tools{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:22px}.search{width:100%;border-radius:14px;border:1px solid rgba(214,173,85,.22);background:rgba(255,255,255,.055);color:#fff;padding:15px 16px;outline:none;font-size:15px}.filter-row{display:flex;gap:10px;flex-wrap:wrap}.filter-btn{border:1px solid rgba(214,173,85,.25);background:rgba(255,255,255,.05);color:#eee;border-radius:999px;padding:11px 15px;cursor:pointer}.filter-btn.active,.filter-btn:hover{background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.card{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(214,173,85,.18);border-radius:18px;overflow:hidden;transition:.35s;box-shadow:0 25px 50px rgba(0,0,0,.22)}.card:hover{transform:translateY(-6px);border-color:rgba(214,173,85,.55)}.card.disabled{opacity:.58;filter:grayscale(.5)}.card img{width:100%;height:220px;object-fit:cover;display:block;background:#111}.badge{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808;border-radius:999px;padding:8px 11px;font-weight:900;font-size:12px;text-transform:uppercase}.soldout{position:absolute;top:14px;right:14px;background:rgba(180,0,0,.9);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 11px;font-weight:900;font-size:12px;text-transform:uppercase}.card-content{padding:22px}.card h3{color:#d6ad55;text-transform:uppercase;font-size:18px;margin-bottom:8px}.card p{color:#d2d2d2;line-height:1.55;min-height:62px;font-size:14px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.product-price{font-size:23px;color:#d6ad55;font-weight:900}.qty{display:flex;align-items:center;gap:8px}.qty button,.mini-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(214,173,85,.55);background:rgba(0,0,0,.35);color:#d6ad55;font-size:18px;cursor:pointer}.qty input{width:52px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.42);color:#fff;text-align:center}.options{display:grid;gap:9px;margin-top:14px}.options select,.options input,.options textarea,.field input,.field select,.field textarea{width:100%;border-radius:11px;border:1px solid rgba(255,255,255,.15);background:#0f0f0f;color:#fff;padding:11px;outline:none}.options textarea,.field textarea{min-height:65px;resize:vertical}.add{width:100%;min-height:43px;border:none;border-radius:12px;background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808;font-weight:900;cursor:pointer;text-transform:uppercase;letter-spacing:.6px;margin-top:12px}.add:disabled{background:#444;color:#aaa;cursor:not-allowed}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info-box{background:rgba(255,255,255,.04);border:1px solid rgba(214,173,85,.18);border-radius:18px;padding:26px;min-height:140px}.info-box .icon{font-size:30px;margin-bottom:10px}.info-box h3{color:#d6ad55;text-transform:uppercase;font-size:14px;margin-bottom:8px}.info-box p{color:#d1d1d1;line-height:1.55;font-size:14px}.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.reviews-box{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:rgba(255,255,255,.04);border:1px solid rgba(214,173,85,.2);border-radius:18px;padding:20px}.review-list{display:grid;gap:12px}.review{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px}.review strong,.review .stars{color:#d6ad55}footer{padding:32px 0;border-top:1px solid rgba(214,173,85,.18);background:rgba(255,255,255,.03)}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#cfcfcf;font-size:13px}.floating-cart{position:fixed;right:22px;bottom:22px;z-index:40;border:none;border-radius:999px;background:linear-gradient(135deg,#d9b766,#9e7625);color:#080808;padding:15px 20px;font-weight:900;box-shadow:0 18px 45px rgba(214,173,85,.25);cursor:pointer}.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:70;display:none}.drawer-bg.active{display:block}.drawer{position:fixed;top:0;right:-430px;width:min(430px,94%);height:100vh;background:#080808;border-left:1px solid rgba(214,173,85,.26);z-index:75;transition:.3s ease;display:flex;flex-direction:column;box-shadow:-25px 0 60px rgba(0,0,0,.55)}.drawer.active{right:0}.drawer-header{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:1px solid rgba(214,173,85,.18)}.drawer-header h3{font-family:Georgia,'Times New Roman',serif;color:#d6ad55;font-size:28px;text-transform:uppercase}.close{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px}.drawer-body{padding:18px;overflow:auto;display:grid;gap:14px}.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px}.cart-item strong{color:#d6ad55}.cart-item small{color:#ccc;line-height:1.5}.summary{border-top:1px solid rgba(214,173,85,.18);padding:16px 18px;display:grid;gap:10px}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg.active{display:flex}.modal{width:min(540px,100%);max-height:92vh;overflow:auto;background:#080808;border:1px solid rgba(214,173,85,.35);border-radius:22px;padding:24px}.modal h3{font-family:Georgia,'Times New Roman',serif;color:#d6ad55;font-size:28px;text-transform:uppercase;margin-bottom:14px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{color:#d6ad55;font-size:12px;text-transform:uppercase;letter-spacing:.8px}.loading{padding:25px;text-align:center;color:#ccc;background:rgba(255,255,255,.04);border-radius:18px;border:1px solid rgba(214,173,85,.15)}@media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.hero-image{min-height:350px}.features,.cards,.info-grid,.reviews-box{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}.footer-content{flex-direction:column;text-align:center}}@media(max-width:560px){.navbar{min-height:74px}.logo strong{font-size:18px}.features,.cards,.info-grid,.reviews-box{grid-template-columns:1fr}.feature{border-right:0;border-bottom:1px solid rgba(214,173,85,.18)}.section-title{flex-direction:column;align-items:start}.signature{font-size:42px;left:25px}.floating-cart{left:16px;right:16px;text-align:center}.drawer{width:100%;right:-100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo"><span>♛</span><strong id="brandName">Pizzaria do Leandro</strong><small>Premium</small></div>
+      <nav><a href="#home">Home</a><a href="#cardapio">Cardápio</a><a href="#contato">Contato</a><a href="#avaliacoes">Avaliações</a></nav>
+      <span class="pill open" id="storeStatus">Carregando...</span>
+    </div>
+  </header>
+
+  <main id="home" class="container hero">
+    <div>
+      <h1>Sabor que conquista.<br><span class="gold">Experiência que fica.</span></h1>
+      <p>Massas artesanais, ingredientes selecionados, borda perfeita e pedidos online com acompanhamento simples.</p>
+      <div class="hero-buttons"><a class="btn gold-btn" href="#cardapio">Ver cardápio →</a><button class="btn" type="button" id="openLogin">👤 Meus dados</button></div>
+      <p style="margin-top:18px;font-size:14px;color:#cfcfcf" id="hoursText">Horário: carregando...</p>
+    </div>
+    <div class="hero-image"><div class="signature">Leandro</div></div>
+  </main>
+
+  <div class="container features">
+    <div class="feature"><div class="icon">🍕</div><h3>Pizzas artesanais</h3><p>Massa caprichada, molho especial e ingredientes selecionados.</p></div>
+    <div class="feature"><div class="icon">🛵</div><h3>Entrega grátis</h3><p>Entrega sem taxa, com pedido direto pelo site e WhatsApp.</p></div>
+    <div class="feature"><div class="icon">🎁</div><h3>Cupons e pontos</h3><p>Ganhe pontos e use cupons em pedidos especiais.</p></div>
+    <div class="feature"><div class="icon">📱</div><h3>Pedido fácil</h3><p>Escolha tamanho, borda, observações e pagamento.</p></div>
+  </div>
+
+  <section id="cardapio" class="container">
+    <div class="section-title"><div><small>Cardápio online</small><h2>Escolha seu pedido</h2></div><p>O cardápio é atualizado pelo painel do dono em tempo real.</p></div>
+    <div class="tools"><input class="search" id="searchInput" placeholder="Buscar sabor, bebida ou combo..."><div class="filter-row" id="filters"></div></div>
+    <div class="cards" id="productsGrid"><div class="loading">Carregando cardápio...</div></div>
+  </section>
+
+  <section id="contato" class="container">
+    <div class="section-title"><div><small>Contato</small><h2>Fale com a loja</h2></div><p>Informações controladas pelo painel do dono.</p></div>
+    <div class="info-grid">
+      <div class="info-box"><div class="icon">📍</div><h3>Endereço</h3><p id="addressText">Carregando...</p></div>
+      <div class="info-box"><div class="icon">⏰</div><h3>Horário</h3><p id="contactHours">Carregando...</p></div>
+      <div class="info-box"><div class="icon">💰</div><h3>Pagamento</h3><p>Pix, dinheiro, crédito, débito e pagamento na entrega.</p></div>
+    </div>
+    <div class="contact-actions"><a class="btn gold-btn" id="whatsappLink" target="_blank">WhatsApp</a><a class="btn" id="instagramLink" target="_blank">Instagram</a><a class="btn" id="mapsLink" target="_blank">Localização</a></div>
+  </section>
+
+  <section id="avaliacoes" class="container">
+    <div class="section-title"><div><small>Clientes</small><h2>Avaliações</h2></div><p>Deixe sua opinião sobre a experiência.</p></div>
+    <div class="reviews-box">
+      <div class="panel">
+        <div class="field"><label>Nota</label><select id="reviewRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>
+        <div class="field"><label>Comentário</label><textarea id="reviewText" placeholder="Conte como foi sua experiência..."></textarea></div>
+        <button class="btn gold-btn" id="sendReview">Enviar avaliação</button>
+      </div>
+      <div class="review-list" id="reviewsList"><div class="loading">Carregando avaliações...</div></div>
+    </div>
+  </section>
+
+  <footer><div class="container footer-content"><div class="logo"><span>♛</span><strong id="footerBrand">Pizzaria do Leandro</strong><small>Premium</small></div><p>© 2026. Todos os direitos reservados.</p><a class="btn" href="./admin.html">Área do dono</a></div></footer>
+
+  <button class="floating-cart" id="cartButton">🛒 Itens: <span id="cartCount">0</span> | R$ <span id="cartTotal">0,00</span></button>
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header"><h3>Meu Pedido</h3><button class="close" id="closeCart">×</button></div>
+    <div class="drawer-body">
+      <div id="cartList"></div>
+      <div class="panel">
+        <div class="field"><label>Cupom</label><input id="couponInput" placeholder="LEANDRO10, PRIMEIRA15 ou FREEREFRI"></div>
+        <button class="btn" id="applyCoupon">Aplicar cupom</button>
+      </div>
+      <div class="panel">
+        <div class="field"><label>Forma de pagamento</label><select id="paymentMethod"><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Cartão de débito">Cartão de débito</option></select></div>
+        <div class="field" id="changeField" style="display:none"><label>Troco para quanto?</label><input id="changeFor" placeholder="Ex: 100"></div>
+        <div class="field"><label>Observação geral</label><textarea id="orderNote" placeholder="Ex: interfone, referência, troco..."></textarea></div>
+      </div>
+    </div>
+    <div class="summary"><p><strong>Total:</strong> R$ <span id="drawerTotal">0,00</span></p><p><strong>Desconto:</strong> R$ <span id="discountText">0,00</span></p><p><strong>Pontos atuais:</strong> <span id="pointsText">0</span> ⭐</p><button class="btn gold-btn" id="finishOrder">Finalizar pedido</button><button class="btn" id="clearCart">Limpar carrinho</button></div>
+  </aside>
+
+  <div class="modal-bg" id="loginModal"><div class="modal"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h3>Meus dados</h3><button class="close" data-close="loginModal">×</button></div><div class="field"><label>Nome</label><input id="userName" placeholder="Seu nome"></div><div class="field"><label>WhatsApp</label><input id="userPhone" placeholder="(00) 00000-0000"></div><div class="field"><label>Endereço</label><textarea id="userAddress" placeholder="Rua, número, bairro, referência..."></textarea></div><button class="btn gold-btn" id="saveUser">Salvar dados</button></div></div>
+
+  <div class="modal-bg" id="confirmModal"><div class="modal"><h3>Pedido confirmado!</h3><p style="color:#ddd;line-height:1.7" id="confirmText"></p><button class="btn gold-btn" data-close="confirmModal" style="margin-top:16px">Fechar</button></div></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, collection, onSnapshot, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { firebaseConfig, DEFAULT_STORE } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let store = {...DEFAULT_STORE};
+    let products = [];
+    let reviews = [];
+    let cart = JSON.parse(localStorage.getItem('leandroCart') || '[]');
+    let user = JSON.parse(localStorage.getItem('leandroUser') || 'null');
+    let points = Number(localStorage.getItem('leandroPoints') || 0);
+    let currentFilter = 'Todos';
+    let coupon = null;
+
+    const $ = (id) => document.getElementById(id);
+    const money = (v) => Number(v || 0).toFixed(2).replace('.', ',');
+    const cleanText = (s) => String(s || '').replace(/[<>]/g, '');
+    const cartSumRaw = () => cart.reduce((s,i)=>s + Number(i.price || 0) * Number(i.qty || 1),0);
+    const cartQty = () => cart.reduce((s,i)=>s + Number(i.qty || 1),0);
+    const getDiscount = () => coupon?.type === 'percent' ? cartSumRaw() * coupon.value : coupon?.type === 'fixed' ? coupon.value : 0;
+    const cartTotalFinal = () => Math.max(0, cartSumRaw() - getDiscount());
+    const saveCart = () => localStorage.setItem('leandroCart', JSON.stringify(cart));
+    const isOpenNow = () => !!store.open;
+
+    onSnapshot(doc(db, 'store', 'config'), snap => { store = {...DEFAULT_STORE, ...(snap.data() || {})}; renderStore(); renderProducts(); renderCart(); }, err => console.error(err));
+    onSnapshot(collection(db, 'products'), snap => { products = snap.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0)); renderFilters(); renderProducts(); }, err => console.error(err));
+    onSnapshot(collection(db, 'reviews'), snap => { reviews = snap.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)); renderReviews(); }, err => console.error(err));
+
+    function renderStore(){
+      $('brandName').textContent = store.name || 'Pizzaria do Leandro';
+      $('footerBrand').textContent = store.name || 'Pizzaria do Leandro';
+      $('hoursText').textContent = `Horário: ${store.openHour || '00:00'} às ${store.closeHour || '23:59'} • ${store.deliveryText || 'Entrega grátis'}`;
+      $('contactHours').textContent = `${store.openHour || '00:00'} às ${store.closeHour || '23:59'}\n${store.deliveryText || 'Entrega grátis'}`;
+      $('addressText').textContent = store.address || 'Endereço não informado';
+      $('whatsappLink').href = `https://wa.me/${store.whatsappNumber || ''}`;
+      $('instagramLink').href = store.instagramUrl || '#';
+      $('mapsLink').href = store.mapsUrl || '#';
+      const st = $('storeStatus');
+      if(isOpenNow()){ st.textContent = '🟢 Loja aberta'; st.className = 'pill open'; }
+      else { st.textContent = '🔴 Loja fechada'; st.className = 'pill closed'; }
+    }
+
+    function renderFilters(){
+      const cats = ['Todos', ...new Set(products.map(p => p.category || 'Outros'))];
+      $('filters').innerHTML = cats.map(c=>`<button class="filter-btn ${c===currentFilter?'active':''}" data-filter="${c}">${c}</button>`).join('');
+      document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;renderFilters();renderProducts();});
+    }
+
+    function productMatches(p){
+      const q = $('searchInput').value.toLowerCase().trim();
+      const inCat = currentFilter === 'Todos' || (p.category || 'Outros') === currentFilter;
+      const text = `${p.name||''} ${p.description||''} ${p.category||''} ${p.badge||''}`.toLowerCase();
+      return inCat && (!q || text.includes(q));
+    }
+
+    function renderProducts(){
+      const list = products.filter(productMatches);
+      if(products.length === 0){ $('productsGrid').innerHTML = '<div class="loading">Cardápio ainda não criado. Entre no admin e clique em Criar cardápio padrão.</div>'; return; }
+      if(list.length === 0){ $('productsGrid').innerHTML = '<div class="loading">Nenhum produto encontrado.</div>'; return; }
+      $('productsGrid').innerHTML = list.map(p=>{
+        const pizza = (p.type || '').toLowerCase() === 'pizza' || (p.category || '').toLowerCase().includes('pizza');
+        return `<article class="card ${p.available === false ? 'disabled' : ''}" data-card="${p.id}">
+          ${p.badge ? `<span class="badge">${cleanText(p.badge)}</span>` : ''}${p.available === false ? '<span class="soldout">Esgotado</span>' : ''}
+          <img src="${p.image || 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=90'}" alt="${cleanText(p.name)}">
+          <div class="card-content"><h3>${cleanText(p.name)}</h3><p>${cleanText(p.description)}</p><div class="price-row"><span class="product-price">R$ ${money(p.price)}</span><div class="qty"><button data-minus="${p.id}">−</button><input id="qty-${p.id}" type="number" min="1" value="1"><button data-plus="${p.id}">+</button></div></div>
+          <div class="options">
+            ${pizza ? `<select id="size-${p.id}"><option value="Pequena|0">Pequena</option><option value="Média|10">Média + R$ 10,00</option><option selected value="Grande|20">Grande + R$ 20,00</option><option value="Família|35">Família + R$ 35,00</option></select><select id="border-${p.id}"><option value="Sem borda|0">Sem borda</option><option value="Catupiry|8">Borda catupiry + R$ 8,00</option><option value="Cheddar|8">Borda cheddar + R$ 8,00</option><option value="Chocolate|10">Borda chocolate + R$ 10,00</option></select><input id="half-${p.id}" placeholder="Meio a meio? Ex: metade quatro queijos">` : ''}
+            <textarea id="note-${p.id}" placeholder="Observação deste item"></textarea>
+          </div><button class="add" data-add="${p.id}" ${p.available === false || !isOpenNow() ? 'disabled' : ''}>${p.available === false ? 'Esgotado' : !isOpenNow() ? 'Loja fechada' : 'Adicionar'}</button></div>
+        </article>`;
+      }).join('');
+      document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const i=$('qty-'+b.dataset.plus);i.value=(parseInt(i.value)||1)+1;});
+      document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{const i=$('qty-'+b.dataset.minus);i.value=Math.max(1,(parseInt(i.value)||1)-1);});
+      document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addProduct(b.dataset.add));
+    }
+
+    function addProduct(id){
+      const p = products.find(x=>x.id===id); if(!p || p.available === false) return;
+      if(!isOpenNow()){ alert(store.forceClosedMessage || 'Loja fechada no momento.'); return; }
+      const qty = Math.max(1, parseInt($('qty-'+id).value) || 1);
+      let price = Number(p.price||0), opts = [];
+      const pizza = (p.type || '').toLowerCase() === 'pizza' || (p.category || '').toLowerCase().includes('pizza');
+      if(pizza){
+        const [size, sizeAdd] = $('size-'+id).value.split('|'); const [border, borderAdd] = $('border-'+id).value.split('|');
+        price += Number(sizeAdd||0) + Number(borderAdd||0); opts.push(`Tamanho: ${size}`, `Borda: ${border}`);
+        const half = $('half-'+id).value.trim(); if(half) opts.push(`Meio a meio: ${half}`);
+      }
+      const note = $('note-'+id).value.trim(); if(note) opts.push(`Obs: ${note}`);
+      const signature = `${p.id}-${opts.join('|')}`;
+      const existing = cart.find(i=>i.signature===signature);
+      if(existing) existing.qty += qty; else cart.push({signature, productId:p.id, name:p.name, price, qty, options:opts});
+      saveCart(); renderCart(); openCart();
+    }
+
+    function renderCart(){
+      $('cartCount').textContent = cartQty(); $('cartTotal').textContent = money(cartTotalFinal()); $('drawerTotal').textContent = money(cartTotalFinal()); $('discountText').textContent = money(getDiscount()); $('pointsText').textContent = points;
+      if(cart.length === 0){ $('cartList').innerHTML = '<p style="color:#ccc">Seu carrinho está vazio.</p>'; return; }
+      $('cartList').innerHTML = cart.map((i,idx)=>`<div class="cart-item"><div><strong>${cleanText(i.name)}</strong><br><small>${i.options?.map(cleanText).join('<br>') || ''}</small><br><small>${i.qty}x R$ ${money(i.price)}</small></div><div style="text-align:right"><strong>R$ ${money(i.price*i.qty)}</strong><br><button class="mini-btn" data-dec="${idx}">−</button><button class="mini-btn" data-inc="${idx}">+</button><button class="mini-btn" data-rem="${idx}">×</button></div></div>`).join('');
+      document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc].qty++;saveCart();renderCart();});
+      document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const i=cart[b.dataset.dec];i.qty--;if(i.qty<=0)cart.splice(b.dataset.dec,1);saveCart();renderCart();});
+      document.querySelectorAll('[data-rem]').forEach(b=>b.onclick=()=>{cart.splice(b.dataset.rem,1);saveCart();renderCart();});
+    }
+
+    function openCart(){ $('drawerBg').classList.add('active'); $('cartDrawer').classList.add('active'); }
+    function closeCart(){ $('drawerBg').classList.remove('active'); $('cartDrawer').classList.remove('active'); }
+    $('cartButton').onclick = openCart; $('closeCart').onclick = closeCart; $('drawerBg').onclick = closeCart;
+    $('searchInput').oninput = renderProducts;
+    $('openLogin').onclick = () => { fillUser(); $('loginModal').classList.add('active'); };
+    document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('active'));
+    document.querySelectorAll('.modal-bg').forEach(bg=>bg.onclick=(e)=>{if(e.target===bg)bg.classList.remove('active')});
+
+    function fillUser(){ $('userName').value=user?.name||''; $('userPhone').value=user?.phone||''; $('userAddress').value=user?.address||''; }
+    $('saveUser').onclick = () => { user={name:$('userName').value.trim(),phone:$('userPhone').value.trim(),address:$('userAddress').value.trim()}; if(!user.name||!user.phone||!user.address){alert('Preencha nome, telefone e endereço.'); return;} localStorage.setItem('leandroUser', JSON.stringify(user)); $('loginModal').classList.remove('active'); alert('Dados salvos!'); };
+    $('paymentMethod').onchange=()=>{ $('changeField').style.display = $('paymentMethod').value==='Dinheiro' ? 'block' : 'none'; };
+    $('clearCart').onclick=()=>{ cart=[]; coupon=null; saveCart(); renderCart(); };
+    $('applyCoupon').onclick=()=>{ const c=$('couponInput').value.trim().toUpperCase(); if(c==='LEANDRO10') coupon={code:c,type:'percent',value:.10}; else if(c==='PRIMEIRA15') coupon={code:c,type:'percent',value:.15}; else if(c==='FREEREFRI'){ coupon={code:c,type:'fixed',value:14.90}; if(!cart.find(i=>i.name.includes('Brinde Refrigerante'))) cart.push({signature:'brinde-refri',name:'🎁 Brinde Refrigerante 2L',price:0,qty:1,options:['Cupom FREEREFRI']}); saveCart(); } else {coupon=null; alert('Cupom inválido.');} renderCart(); };
+
+    $('finishOrder').onclick = async () => {
+      if(!isOpenNow()){ alert(store.forceClosedMessage || 'Loja fechada no momento.'); return; }
+      if(cart.length===0){ alert('Seu carrinho está vazio.'); return; }
+      if(!user){ fillUser(); $('loginModal').classList.add('active'); alert('Salve seus dados antes de finalizar.'); return; }
+      const orderNumber = Math.floor(100000 + Math.random()*900000);
+      const order = { orderNumber, customer:user, items:cart, subtotal:cartSumRaw(), discount:getDiscount(), total:cartTotalFinal(), coupon:coupon?.code||'', paymentMethod:$('paymentMethod').value, changeFor:$('changeFor').value.trim(), note:$('orderNote').value.trim(), status:'novo', createdAt:serverTimestamp() };
+      try{
+        await addDoc(collection(db,'orders'), order);
+        points += Math.floor(order.total/10); localStorage.setItem('leandroPoints', points);
+        const msg = buildWhats(order); const wa = `https://wa.me/${store.whatsappNumber}?text=${encodeURIComponent(msg)}`; window.open(wa, '_blank');
+        cart=[]; coupon=null; saveCart(); renderCart(); closeCart(); $('confirmText').innerHTML = `Pedido <strong class="gold">#${orderNumber}</strong> enviado!<br>Total: <strong>R$ ${money(order.total)}</strong><br>Você ganhou ${Math.floor(order.total/10)} pontos.`; $('confirmModal').classList.add('active');
+      }catch(e){ console.error(e); alert('Erro ao enviar pedido. Veja o Console.'); }
+    };
+    function buildWhats(o){return `🍕 *Novo pedido - ${store.name}*\n\nPedido: #${o.orderNumber}\nCliente: ${o.customer.name}\nWhatsApp: ${o.customer.phone}\nEndereço: ${o.customer.address}\n\n*Itens:*\n${o.items.map(i=>`- ${i.qty}x ${i.name} — R$ ${money(i.price*i.qty)}${i.options?.length?`\n  ${i.options.join('\n  ')}`:''}`).join('\n')}\n\nSubtotal: R$ ${money(o.subtotal)}\nDesconto: R$ ${money(o.discount)}\nTotal: R$ ${money(o.total)}\nPagamento: ${o.paymentMethod}${o.changeFor?`\nTroco para: ${o.changeFor}`:''}${o.note?`\nObs geral: ${o.note}`:''}`;}
+
+    $('sendReview').onclick = async () => { if(!user){alert('Salve seus dados para avaliar.');return;} const text=$('reviewText').value.trim(); if(!text){alert('Escreva um comentário.');return;} await addDoc(collection(db,'reviews'), {name:user.name, rating:Number($('reviewRating').value), text, createdAt:serverTimestamp()}); $('reviewText').value=''; };
+    function renderReviews(){ if(reviews.length===0){$('reviewsList').innerHTML='<p style="color:#ccc">Ainda não há avaliações.</p>'; return;} $('reviewsList').innerHTML=reviews.slice(0,8).map(r=>`<div class="review"><strong>${cleanText(r.name)}</strong><br><span class="stars">${'★'.repeat(r.rating||5)}${'☆'.repeat(5-(r.rating||5))}</span><p style="margin-top:6px;color:#ddd">${cleanText(r.text)}</p></div>`).join(''); }
+    renderStore(); renderCart();
+  </script>
+</body>
+</html>
